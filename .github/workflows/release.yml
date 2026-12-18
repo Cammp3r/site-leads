@@ -1,0 +1,38 @@
+name: Release
+
+# Push a tag like v2.1.0 and this creates the GitHub release,
+# with the notes taken from that version's section in CHANGELOG.md.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that the tag matches __version__
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          grep -q "^__version__ = \"$version\"" site_lead.py \
+            || { echo "::error::Tag $GITHUB_REF_NAME does not match __version__ in site_lead.py"; exit 1; }
+
+      - name: Take the notes from CHANGELOG.md
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="$version" '
+            /^## \[/ { if (found) exit; if (index($0, "[" v "]")) { found = 1; next } }
+            /^\[[^]]+\]: / { if (found) exit }
+            found { print }
+          ' CHANGELOG.md > notes.md
+          test -s notes.md || { echo "::error::No CHANGELOG.md section for $version"; exit 1; }
+          cat notes.md
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --title "site-lead $GITHUB_REF_NAME" --notes-file notes.md --verify-tag

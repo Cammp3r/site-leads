@@ -1,121 +1,123 @@
 {
-  "_comment": "Міста й ніші міняй під себе. name: повна назва категорії, short: коротка (для назви аркуша Excel), osm_tags: теги OpenStreetMap, google_queries: що шукати в Google Places.",
-  "cities": ["Київ"],
+  "_comment": "Copy to config.json (or run: python leads.py --init) and adjust. Every value can also be set from the command line: python leads.py --help. country: ISO 3166-1 code. language: names and Google results. niches: name = full name, short = for the Excel sheet name, osm_tags = OpenStreetMap tags, google_queries = Google Places search text.",
+  "cities": ["Kyiv"],
+  "country": "UA",
+  "language": "en",
   "google_areas": {
-    "Київ": [
-      "Голосіївський район", "Дарницький район", "Деснянський район",
-      "Дніпровський район", "Оболонський район", "Печерський район",
-      "Подільський район", "Святошинський район", "Солом'янський район",
-      "Шевченківський район"
+    "Kyiv": [
+      "Holosiivskyi district", "Darnytskyi district", "Desnianskyi district",
+      "Dniprovskyi district", "Obolonskyi district", "Pecherskyi district",
+      "Podilskyi district", "Sviatoshynskyi district", "Solomianskyi district",
+      "Shevchenkivskyi district"
     ]
   },
   "niches": [
     {
-      "name": "Салони краси і перукарні",
-      "short": "Салони краси",
-      "google_queries": ["салон краси", "перукарня", "манікюр"],
+      "name": "Beauty salons and hairdressers",
+      "short": "Beauty salons",
+      "google_queries": ["beauty salon", "hairdresser", "nail salon"],
       "osm_tags": ["shop=hairdresser", "shop=beauty"]
     },
     {
-      "name": "Барбершопи",
-      "short": "Барбершопи",
-      "google_queries": ["барбершоп"],
+      "name": "Barbershops",
+      "short": "Barbershops",
+      "google_queries": ["barbershop"],
       "osm_tags": ["shop=barber"]
     },
     {
-      "name": "Стоматології",
-      "short": "Стоматології",
-      "google_queries": ["стоматологія"],
+      "name": "Dentists",
+      "short": "Dentists",
+      "google_queries": ["dentist"],
       "osm_tags": ["amenity=dentist", "healthcare=dentist"]
     },
     {
-      "name": "Медичні центри і клініки",
-      "short": "Клініки",
-      "google_queries": ["медичний центр", "приватна клініка"],
+      "name": "Medical centers and clinics",
+      "short": "Clinics",
+      "google_queries": ["medical center", "private clinic"],
       "osm_tags": ["amenity=clinic", "amenity=doctors", "healthcare=clinic", "healthcare=doctor"]
     },
     {
-      "name": "Ветклініки і зоосалони",
-      "short": "Ветклініки",
-      "google_queries": ["ветеринарна клініка", "грумінг"],
+      "name": "Vets and pet grooming",
+      "short": "Vets",
+      "google_queries": ["veterinary clinic", "pet grooming"],
       "osm_tags": ["amenity=veterinary", "shop=pet_grooming", "shop=pet"]
     },
     {
-      "name": "Автосервіси, шиномонтаж, мийки",
-      "short": "Автосервіси",
-      "google_queries": ["автосервіс", "СТО", "шиномонтаж"],
+      "name": "Car repair, tyres, car wash",
+      "short": "Car services",
+      "google_queries": ["car repair", "tyre shop"],
       "osm_tags": ["shop=car_repair", "craft=car_repair", "shop=tyres", "amenity=car_wash"]
     },
     {
-      "name": "Кав'ярні",
-      "short": "Кав'ярні",
-      "google_queries": ["кав'ярня"],
+      "name": "Cafes",
+      "short": "Cafes",
+      "google_queries": ["cafe", "coffee shop"],
       "osm_tags": ["amenity=cafe"]
     },
     {
-      "name": "Ресторани і бари",
-      "short": "Ресторани",
-      "google_queries": ["ресторан", "бар"],
+      "name": "Restaurants and bars",
+      "short": "Restaurants",
+      "google_queries": ["restaurant", "bar"],
       "osm_tags": ["amenity=restaurant", "amenity=bar", "amenity=pub"]
     },
     {
-      "name": "Фітнес і спорт",
-      "short": "Фітнес",
-      "google_queries": ["фітнес клуб", "студія йоги"],
+      "name": "Fitness and sports",
+      "short": "Fitness",
+      "google_queries": ["gym", "yoga studio"],
       "osm_tags": ["leisure=fitness_centre", "leisure=sports_centre", "sport=yoga"]
     },
     {
-      "name": "Квіткові магазини",
-      "short": "Квіти",
-      "google_queries": ["квіткова крамниця", "доставка квітів"],
+      "name": "Florists",
+      "short": "Florists",
+      "google_queries": ["florist", "flower delivery"],
       "osm_tags": ["shop=florist"]
     },
     {
-      "name": "Готелі і хостели",
-      "short": "Готелі",
-      "google_queries": ["готель", "хостел"],
+      "name": "Hotels and hostels",
+      "short": "Hotels",
+      "google_queries": ["hotel", "hostel"],
       "osm_tags": ["tourism=hotel", "tourism=hostel", "tourism=guest_house"]
     },
     {
-      "name": "Юристи і нотаріуси",
-      "short": "Юристи",
-      "google_queries": ["юрист", "адвокат", "нотаріус"],
+      "name": "Lawyers and notaries",
+      "short": "Lawyers",
+      "google_queries": ["lawyer", "notary"],
       "osm_tags": ["office=lawyer", "office=notary"]
     },
     {
-      "name": "Агенції нерухомості",
-      "short": "Нерухомість",
-      "google_queries": ["агентство нерухомості"],
+      "name": "Real estate agencies",
+      "short": "Real estate",
+      "google_queries": ["real estate agency"],
       "osm_tags": ["office=estate_agent"]
     },
     {
-      "name": "Курси і школи (мови, автошколи, музика, танці)",
-      "short": "Курси і школи",
-      "google_queries": ["курси англійської", "автошкола", "школа танців"],
+      "name": "Schools and courses (languages, driving, music, dance)",
+      "short": "Schools",
+      "google_queries": ["language school", "driving school", "dance school"],
       "osm_tags": ["amenity=language_school", "amenity=driving_school", "amenity=music_school", "leisure=dance", "amenity=prep_school"]
     },
     {
-      "name": "Тату-салони",
-      "short": "Тату",
-      "google_queries": ["тату салон"],
+      "name": "Tattoo studios",
+      "short": "Tattoo",
+      "google_queries": ["tattoo studio"],
       "osm_tags": ["shop=tattoo"]
     },
     {
-      "name": "Ремонт техніки і телефонів",
-      "short": "Ремонт техніки",
-      "google_queries": ["ремонт телефонів", "ремонт ноутбуків"],
+      "name": "Phone and computer repair",
+      "short": "Tech repair",
+      "google_queries": ["phone repair", "laptop repair"],
       "osm_tags": ["craft=electronics_repair", "shop=mobile_phone", "shop=computer"]
     },
     {
-      "name": "Меблі на замовлення",
-      "short": "Меблі",
-      "google_queries": ["меблі на замовлення"],
+      "name": "Custom furniture",
+      "short": "Furniture",
+      "google_queries": ["custom furniture"],
       "osm_tags": ["shop=furniture", "craft=carpenter"]
     },
     {
-      "name": "Фотостудії",
-      "short": "Фото",
-      "google_queries": ["фотостудія"],
+      "name": "Photo studios",
+      "short": "Photo",
+      "google_queries": ["photo studio"],
       "osm_tags": ["craft=photographer", "shop=photo", "craft=photographic_studio"]
     }
   ],

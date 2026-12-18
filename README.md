@@ -1,231 +1,283 @@
 <div align="center">
 
-# 📞 obzvin
+# 📞 site-lead
 
-**Знаходить місцеві бізнеси без сайту або з поганим сайтом і складає з них готову таблицю для холодних звернень.**
+**Find local businesses with no website or a weak one, and get a ready-to-use outreach spreadsheet.**
 
-Для фрилансерів і веб-студій, які роблять сайти для малого бізнесу.
+For freelancers and web studios who build websites for small businesses.
 
+[![Tests](https://github.com/Cammp3r/site-lead/actions/workflows/tests.yml/badge.svg)](https://github.com/Cammp3r/site-lead/actions/workflows/tests.yml)
+[![Release](https://img.shields.io/github/v/release/Cammp3r/site-lead)](https://github.com/Cammp3r/site-lead/releases)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![OpenStreetMap](https://img.shields.io/badge/data-OpenStreetMap-7EBC6F?logo=openstreetmap&logoColor=white)](https://www.openstreetmap.org/)
 [![Google Places](https://img.shields.io/badge/optional-Google%20Places%20API-4285F4?logo=googlemaps&logoColor=white)](https://developers.google.com/maps/documentation/places/web-service)
 
-**Українська** · [English](README.en.md)
+**English** · [Українська](README.uk.md)
 
 </div>
 
 ---
 
-Вказуєш місто й ніші (стоматології, барбершопи, кав'ярні…). obzvin:
+You pick a city and a niche (dentists, barbershops, cafés…). site-lead then:
 
-1. збирає бізнеси з **OpenStreetMap** (безкоштовно, без ключа) і, якщо є ключ, з **Google Places API**;
-2. прибирає дублікати й відкидає мережеві бренди;
-3. ділить бізнеси на **«з сайтом»** і **«без сайту»** (Instagram чи Facebook замість сайту теж вважається «без сайту»);
-4. **перевіряє кожен сайт**: чи відкривається, чи є HTTPS, чи є мобільна версія, як швидко вантажиться, яка оцінка Google PageSpeed;
-5. записує все в **Excel**: зверху ті, з ким найлегше почати розмову.
+1. collects businesses from **OpenStreetMap** (free, no key) and, if you have a key, from the **Google Places API**;
+2. removes duplicates and drops chain brands;
+3. splits them into **"website"** and **"no website"** (an Instagram or Facebook page instead of a site counts as "no website");
+4. **audits every website**: does it load, does it use HTTPS, is it mobile-friendly, how fast it loads, what its Google PageSpeed score is;
+5. writes everything to **Excel** or CSV, with the easiest leads at the top.
+
+Works in any country: set the city, the country code and the language from the command line.
 
 > [!NOTE]
-> obzvin тільки збирає й перевіряє дані. Він нічого нікому не надсилає, і автоматичної розсилки в ньому немає навмисно.
+> site-lead only collects and checks public data. It never contacts anyone, and it has no bulk-messaging feature on purpose.
 
-## ✨ Можливості
+## ✨ Features
 
 | | |
 |---|---|
-| 🗺️ **Два джерела** | OpenStreetMap без ключа + Google Places API для повнішої бази |
-| 🏙️ **Пошук по районах** | обходить ліміт Google у 60 результатів на запит |
-| 🧹 **Дедуплікація** | за телефоном, назвою + сайтом або назвою + адресою |
-| 🔍 **Аудит сайту** | HTTPS, SSL-сертифікат, meta viewport, швидкість, PageSpeed |
-| 📝 **Проблеми людською мовою** | готові фрази для листа: «Немає HTTPS: браузер позначає сайт як «не захищений»» |
-| 📊 **Excel або CSV** | аркуш-підсумок + по два аркуші на кожну нішу, фільтри, клікабельні посилання |
-| 💸 **Запобіжник витрат** | ліміт платних запитів до Google за один запуск |
-| 🔁 **Стійкість** | кілька серверів Overpass, автоматичні повтори з паузами |
+| 🗺️ **Two data sources** | OpenStreetMap with no key + Google Places API for fuller coverage |
+| 🌍 **Any city, any country** | `--city`, `--country`, `--language` |
+| ⌨️ **Fully configurable from the command line** | or with an interactive `--init` wizard, or a JSON config |
+| 🏙️ **District-level search** | works around Google's 60-results-per-query cap |
+| 🧹 **Deduplication** | by phone, by name + website, or by name + address |
+| 🔍 **Website audit** | HTTPS, SSL certificate, meta viewport, load time, PageSpeed |
+| 📝 **Plain-language issues** | ready-made phrases to quote in your message |
+| 📊 **Excel or CSV** | summary sheet + two sheets per niche, filters, clickable links |
+| 💸 **Spending guard** | a cap on paid Google requests per run |
+| 🔁 **Resilient** | several Overpass mirrors, automatic retries with backoff |
 
-## 📊 Що виходить у результаті
+## 🚀 Quick start
 
-Аркуш **«Підсумок»**: скільки бізнесів з сайтом і без нього в кожній ніші.
-
-Далі по два аркуші на нішу, наприклад «Стоматології · з сайтом» і «Стоматології · без сайту».
-
-**«… · з сайтом»**: зверху сайти з найбільшою кількістю проблем:
-
-| Назва | Телефон | Сайт | Завантаження, с | HTTPS | Мобільна версія | Проблеми сайту (для листа) |
-|---|---|---|---|---|---|---|
-| Стоматологія «Приклад» | 044 000 00 00 | example-dent.com.ua | 6.2 | ні | ні | Немає HTTPS…; Немає мобільної адаптації…; Повільне завантаження: 6.2 с |
-
-**«… · без сайту»**: зверху ті, в кого є телефон; поруч соцмережі й посилання «Знайти в Google Maps».
-
-<sub>Рядок у таблиці вигаданий, для ілюстрації.</sub>
-
-## 🚀 Швидкий старт
-
-Потрібен Python 3.10 або новіший.
+Requires Python 3.10+.
 
 ```bash
-git clone https://github.com/<your-username>/obzvin.git
-cd obzvin
+git clone https://github.com/Cammp3r/site-lead.git
+cd site-lead
 pip install -r requirements.txt
 ```
 
-Створи свій конфіг із прикладу:
+**Option A: one command, no config.** Dentists in Warsaw:
 
 ```bash
-# Windows
-copy config.example.json config.json
-# macOS / Linux
-cp config.example.json config.json
+python site_lead.py --city Warsaw --country PL --osm-tag amenity=dentist --query dentist --limit 30
 ```
 
-Пробний запуск (по 30 бізнесів у кожній ніші):
+**Option B: the setup wizard.** Answer a few questions (cities, country, language, niches) and it writes `config.json` for you:
 
 ```bash
-python leads.py --limit 30
+python site_lead.py --init
+python site_lead.py --limit 30      # trial run: 30 businesses per niche
+python site_lead.py                 # full run
 ```
 
-Повний запуск:
-
-```bash
-python leads.py
-```
-
-Файл з'явиться в папці `output/`, наприклад `output/leads_20261218_1030.xlsx`.
+The result lands in `output/`, e.g. `output/leads_20261218_1030.xlsx`.
 
 <details>
-<summary><b>Покроково для Windows, якщо ти ніколи не запускав Python</b></summary>
+<summary><b>Step by step for Windows, if you have never run Python</b></summary>
 
-1. Встанови Python з https://www.python.org/downloads/. При встановленні постав галочку **Add Python to PATH**.
-2. Відкрий папку з проєктом, у рядку адреси Провідника набери `cmd` і натисни Enter.
-3. Виконай по черзі:
+1. Install Python from https://www.python.org/downloads/ and tick **Add Python to PATH** during installation.
+2. Open the project folder, type `cmd` in the File Explorer address bar and press Enter.
+3. Run:
    ```
    pip install -r requirements.txt
-   copy config.example.json config.json
-   py leads.py --limit 30
+   py site_lead.py --init
+   py site_lead.py --limit 30
    ```
-4. Відкрий файл із папки `output` в Excel.
+4. Open the file from the `output` folder in Excel.
 
 </details>
 
-## ⚙️ Параметри запуску
+## ⌨️ Command-line options
 
-| Параметр | Що робить |
+Command-line options override the config file. See them all with `python site_lead.py --help`.
+
+**Setup**
+
+| Option | What it does |
 |---|---|
-| `--limit 30` | взяти лише перші N бізнесів у кожній ніші (для тесту) |
-| `--niche стомат` | лише ніші, в назві яких є цей текст; можна кілька: `--niche стомат --niche кав` |
-| `--source osm` | тільки OpenStreetMap (безкоштовно) |
-| `--source google` | тільки Google Places |
-| `--no-check` | без перевірки сайтів (швидше) |
-| `--csv` | CSV замість Excel: окремий файл на кожну нішу і тип |
-| `--config інший.json` | інший файл налаштувань |
-| `--out папка` | куди зберігати результат (за замовчуванням `output`) |
+| `--init` | interactive setup that writes `config.json` |
+| `--config FILE` | settings file (default: `config.json`, else `config.example.json`) |
+| `--list-niches` | show the niches from the config and exit |
 
-## 🛠️ Налаштування (`config.json`)
+**Where to search**
+
+| Option | What it does |
+|---|---|
+| `--city NAME` | city as written on the map, local or English name; repeat or comma-separate for several |
+| `--country CODE` | ISO 3166-1 code (`UA`, `PL`, `US`, `DE`…). Recommended: it makes sure the right city is found |
+| `--language CODE` | language for business names and Google results (`en`, `uk`, `pl`…) |
+| `--area NAME` | a district to search in on Google; repeatable |
+| `--no-areas` | ignore districts from the config: one Google query per city |
+
+**What to search**
+
+| Option | What it does |
+|---|---|
+| `--niche TEXT` | only niches from the config whose name contains TEXT; repeatable |
+| `--osm-tag KEY=VALUE` | a one-off niche: an [OpenStreetMap tag](https://wiki.openstreetmap.org/wiki/Map_features), e.g. `amenity=dentist`; repeatable |
+| `--query TEXT` | a one-off niche: Google search text, e.g. `"dentist"`; repeatable |
+| `--niche-name NAME` | name for the one-off niche |
+| `--include-chains` | keep chain brands (skipped by default) |
+
+**Sources, limits, output**
+
+| Option | What it does |
+|---|---|
+| `--source osm\|google\|both` | where to collect from (default `both`) |
+| `--limit N` | only the first N businesses per niche (for testing) |
+| `--max-google-requests N` | cap on paid Google requests per run (default 300) |
+| `--google-pages 1-3` | Google result pages per query, 20 results each |
+| `--no-check` | skip website checks (faster) |
+| `--slow-seconds S` | a site loading longer than this is "slow" (default 3) |
+| `--workers N` | websites checked in parallel (default 8) |
+| `--out DIR` | output folder (default `output`) |
+| `--csv` | CSV files instead of Excel |
+| `--csv-sep CHAR` | CSV separator; use `";"` for Excel in many European locales |
+
+### Examples
+
+```bash
+# Cafés and restaurants from the built-in niche list, Kyiv, OSM only
+python site_lead.py --city Kyiv --country UA --niche cafe --niche restaurant --source osm
+
+# Several cities at once
+python site_lead.py --city "Berlin, Hamburg" --country DE --language de --niche dent
+
+# Plumbers in Austin via Google, two districts, at most 50 paid requests
+python site_lead.py --city Austin --country US --query plumber --area Downtown --area "East Austin" \
+  --source google --max-google-requests 50
+
+# Fast run without website checks, CSV for a German Excel
+python site_lead.py --no-check --csv --csv-sep ";"
+```
+
+## 🛠️ Config file
+
+For repeat runs, keep your settings in `config.json` (created by `--init`, or copied from `config.example.json`):
 
 ```jsonc
 {
-  "cities": ["Київ"],                       // міста, як на карті
-  "google_areas": { "Київ": ["Оболонський район", "..."] },
+  "cities": ["Kyiv"],                // as on the map, local or English name
+  "country": "UA",                   // ISO 3166-1 code
+  "language": "en",                  // names and Google results
+  "google_areas": { "Kyiv": ["Obolonskyi district", "..."] },
   "niches": [
     {
-      "name": "Стоматології",               // повна назва категорії
-      "short": "Стоматології",              // коротка, для аркуша Excel (до ~18 символів)
-      "google_queries": ["стоматологія"],   // що шукати в Google
-      "osm_tags": ["amenity=dentist"]       // теги OpenStreetMap
+      "name": "Dentists",            // full niche name
+      "short": "Dentists",           // short name for the Excel sheet (up to ~18 chars)
+      "google_queries": ["dentist"], // Google search text
+      "osm_tags": ["amenity=dentist", "healthcare=dentist"]
     }
   ],
-  "skip_chains": true,          // відкидати мережеві бренди
-  "google_max_pages": 3,        // сторінок Google на запит (по 20 результатів)
-  "google_max_requests": 300,   // запобіжник: максимум платних запитів за запуск
-  "slow_seconds": 3.0,          // після скількох секунд сайт вважається повільним
-  "check_workers": 8            // скільки сайтів перевіряти паралельно
+  "skip_chains": true,
+  "google_max_pages": 3,
+  "google_max_requests": 300,
+  "slow_seconds": 3.0,
+  "check_workers": 8
 }
 ```
 
-У `config.example.json` уже є 18 готових ніш: салони краси, барбершопи, стоматології, клініки, ветклініки, автосервіси, кав'ярні, ресторани, фітнес, квіти, готелі, юристи, нерухомість, курси, тату, ремонт техніки, меблі, фотостудії.
+`config.example.json` ships with 18 ready-made niches: beauty salons, barbershops, dentists, clinics, vets, car services, cafés, restaurants, fitness, florists, hotels, lawyers, real estate, schools, tattoo, tech repair, furniture and photo studios. `config.json` is in `.gitignore`, so your settings stay local.
 
-- **`google_areas`**: Google віддає максимум 60 результатів на запит, тому кожен запит повторюється для кожного району. Бізнесів знаходиться набагато більше, але й платних запитів більше. Щоб шукати без районів, прибери місто звідси.
-- **`osm_tags`**: список тегів є на [wiki OpenStreetMap](https://wiki.openstreetmap.org/wiki/Map_features).
+## 📊 What you get
 
-## 🔑 Ключ Google Places API (необов'язково)
+A **Summary** sheet with counts per niche, then two sheets per niche, e.g. **"Dentists · website"** and **"Dentists · no website"**.
 
-Без ключа obzvin працює тільки з OpenStreetMap. Там менше даних, особливо телефонів. Для бізнесів без телефону в таблиці є посилання **«Знайти в Google Maps»**.
+**"… · website"**: the sites with the most issues come first:
 
-1. У [Google Cloud Console](https://console.cloud.google.com/) створи проєкт і підключи платіжний акаунт (Google вимагає його навіть для безкоштовного ліміту).
-2. Увімкни **Places API (New)**. Для оцінки швидкості можна ще **PageSpeed Insights API**.
-3. Створи API-ключ і обмеж його цими API.
-4. Постав денний ліміт запитів у розділі **Quotas**, щоб випадково не витратити гроші. Поля «телефон» і «сайт» тарифікуються дорожче, тож актуальні ціни перевір на сторінці Google.
-5. Збережи ключ у змінній середовища (ніколи не пиши ключ у код і не комітай його):
+| Name | Phone | Website | Load time, s | HTTPS | Mobile-friendly | Website issues (for your message) |
+|---|---|---|---|---|---|---|
+| Example Dental | 044 000 00 00 | example-dental.com | 6.2 | no | no | No HTTPS: browsers mark the site as "Not secure"; Not mobile-friendly…; Slow loading: 6.2 s |
+
+**"… · no website"**: businesses with a phone come first, plus their social links and a **"Find on Google Maps"** link (handy for OpenStreetMap entries without a phone).
+
+<sub>The row above is made up for illustration.</sub>
+
+## 🔑 Google Places API key (optional)
+
+Without a key site-lead uses OpenStreetMap only. OSM coverage varies a lot by country and often lacks phone numbers.
+
+1. In [Google Cloud Console](https://console.cloud.google.com/), create a project and attach a billing account (Google requires one even for the free tier).
+2. Enable **Places API (New)**. Optionally also enable **PageSpeed Insights API** for speed scores.
+3. Create an API key and restrict it to those APIs.
+4. Set a daily quota under **Quotas** so you can't overspend. The phone and website fields are billed at a higher tier, so check Google's current pricing.
+5. Put the key in an environment variable. Never commit it:
 
    ```bash
-   # Windows (після цього перевідкрий cmd)
-   setx GOOGLE_MAPS_API_KEY "твій_ключ"
-   setx PAGESPEED_API_KEY "твій_ключ"      # необов'язково
-
    # macOS / Linux
-   export GOOGLE_MAPS_API_KEY="твій_ключ"
-   export PAGESPEED_API_KEY="твій_ключ"
+   export GOOGLE_MAPS_API_KEY="your_key"
+   export PAGESPEED_API_KEY="your_key"     # optional
+
+   # Windows (reopen cmd afterwards)
+   setx GOOGLE_MAPS_API_KEY "your_key"
+   setx PAGESPEED_API_KEY "your_key"
    ```
 
-## ✉️ Як писати клієнтам
+## ✉️ How to reach out
 
-Пиши сам, 10–20 листів на день, кожен під конкретний бізнес. Ідея листа:
+Write each message yourself, 10–20 a day, each one tailored to the business. Something like:
 
-> Добрий день! Мене звати [ім'я], я роблю сайти для бізнесів у [місто]. Подивився сайт вашої стоматології:
-> він відкривається близько 6 секунд, а на телефоні браузер позначає його як «не захищений».
-> Через це частина клієнтів іде до конкурентів ще до того, як побачить ваші послуги.
-> Можу безкоштовно показати, що саме виправити і скільки це коштуватиме.
-> Якщо вам це нецікаво, просто напишіть, і я більше не турбуватиму.
+> Hi! My name is [name], I build websites for businesses in [city]. I had a look at your clinic's website:
+> it takes about 6 seconds to load, and on phones the browser marks it as "Not secure".
+> That makes some visitors leave for a competitor before they even see your services.
+> I'd be happy to show you, for free, what to fix and what it would cost.
+> If you're not interested, just reply and I won't bother you again.
 
-Для бізнесів без сайту замість проблем згадай те, що бачиш (наприклад, гарний Instagram), і що дасть сайт: пошук у Google, онлайн-запис, ціни в одному місці.
+For businesses without a website, mention what you saw (a great Instagram, say) and what a site would add: showing up in Google search, online booking, prices in one place.
 
-Дані з карт бувають застарілими. Перед листом відкрий картку бізнесу за посиланням у таблиці.
+Map data can be outdated. Open the business's listing from the spreadsheet before you write.
 
-## ⚖️ Відповідальне використання
+## ⚖️ Responsible use
 
-- **Без спаму.** Масові однакові повідомлення без згоди вважаються спамом, і акаунти за таке блокують. Пиши персонально й поважай відмову.
-- **OpenStreetMap.** Дані OSM поширюються за ліцензією [ODbL](https://www.openstreetmap.org/copyright): якщо публікуєш їх, вказуй «© учасники OpenStreetMap». Не запускай obzvin занадто часто: публічні сервери Overpass безкоштовні й спільні для всіх.
-- **Google Places.** Використання даних Google регулюють [умови Google Maps Platform](https://cloud.google.com/maps-platform/terms), зокрема обмеження на зберігання даних. Ти відповідаєш за те, щоб твоє використання їм відповідало.
-- **Персональні дані.** Контакти ФОП можуть бути персональними даними. Використовуй їх лише для доречної ділової пропозиції й видаляй на прохання людини.
+- **No spam.** Bulk identical messages sent without consent are spam, and accounts get banned for it. Write personally and respect "no". Check your local rules on cold outreach (e.g. GDPR, CAN-SPAM).
+- **OpenStreetMap** data is licensed under [ODbL](https://www.openstreetmap.org/copyright): credit "© OpenStreetMap contributors" if you publish it, and don't hammer the free, shared Overpass servers.
+- **Google Places** data is subject to the [Google Maps Platform Terms](https://cloud.google.com/maps-platform/terms), including limits on storing data. Staying within them is your responsibility.
+- **Personal data.** Sole-trader contacts can be personal data. Use them only for a relevant business offer and delete them on request.
 
 ## ❓ FAQ
 
 <details>
-<summary><b>Наприкінці з'явилося «Під час збору були проблеми»</b></summary>
+<summary><b>"There were problems during collection" at the end</b></summary>
 
-Публічний сервер Overpass (OpenStreetMap) часто перевантажений. obzvin сам чекає й повторює запит на кількох серверах, але якщо не вийшло, просто запусти ще раз пізніше або з `--niche` лише для проблемних ніш.
+The public Overpass (OpenStreetMap) servers are often overloaded. site-lead waits and retries on several mirrors, but if that still fails, run it again later, or rerun only the affected niches with `--niche`.
 </details>
 
 <details>
-<summary><b>Чи працює для інших країн?</b></summary>
+<summary><b>OSM found 0 businesses for my city</b></summary>
 
-Збір з OSM працює для будь-якого міста: впиши його назву так, як вона записана на карті. Але запити до Google зараз налаштовані на Україну (`regionCode: UA`, мова `uk`), і нормалізація телефонів розрахована на номери +380. Pull request з підтримкою інших країн дуже вітається.
+Write the city name the way it is on [openstreetmap.org](https://www.openstreetmap.org/), in the local language or English, and add `--country`. Without `--country`, a city with a common name (Paris, Springfield) may match the wrong place.
 </details>
 
 <details>
-<summary><b>Скільки коштує Google?</b></summary>
+<summary><b>How much does Google cost?</b></summary>
 
-Залежить від кількості міст, ніш і районів. Почни з `--limit 30 --niche <одна ніша>`, подивись лічильник «запитів використано» в консолі й тримай `google_max_requests` і квоти в Cloud Console на безпечному рівні.
+It depends on the number of cities, niches and districts. Start with `--limit 30` and one niche, watch the "requests used" counter in the console, and keep `--max-google-requests` and your Cloud Console quota low.
 </details>
 
-## 🗺️ Плани
+## 🗺️ Roadmap
 
-- [ ] Підтримка інших країн (мова, регіон, формат телефонів у конфігу)
-- [ ] Пошук email і соцмереж на сторінці сайту
-- [ ] Перевірка застарілого copyright-року й відсутності форми запису
-- [ ] Збереження прогресу, щоб довгий запуск можна було продовжити
-- [ ] Простий веб-інтерфейс
+- [ ] Find emails and social links on the business's own website
+- [ ] Flag outdated copyright years and missing booking/contact forms
+- [ ] Resume an interrupted long run
+- [ ] Translated spreadsheet columns and issue texts
+- [ ] A simple web interface
 
-Є ідея? Відкрий [issue](../../issues).
+Have an idea? [Open an issue](https://github.com/Cammp3r/site-lead/issues).
 
-## 🤝 Як долучитися
+## 🤝 Contributing
 
-Pull request'и вітаються! Для великих змін спершу відкрий issue, щоб обговорити ідею.
+Pull requests are welcome! For larger changes, please open an issue first to discuss the idea.
 
-1. Зроби fork і гілку: `git checkout -b feature/my-idea`
-2. Перевір зміни на малому запуску: `python leads.py --limit 10 --niche кав`
-3. Відкрий pull request з описом, що і навіщо змінено
+1. Fork the repo and create a branch: `git checkout -b feature/my-idea`
+2. Test on a small run: `python site_lead.py --city <city> --country <code> --niche cafe --limit 10 --source osm`
+3. Run the tests: `pip install -r requirements-dev.txt`, then `python -m pytest`
+4. Open a pull request describing what changed and why
 
-## 📄 Ліцензія
+See [CHANGELOG.md](CHANGELOG.md) for the version history.
 
-[MIT](LICENSE). Користуйся, змінюй і поширюй вільно.
+## 📄 License
 
-Якщо obzvin допоміг знайти клієнтів, постав ⭐: так проєкт побачать інші.
+[MIT](LICENSE). Use it, change it, share it.
+
+If site-lead helped you land a client, a ⭐ helps others find it.
