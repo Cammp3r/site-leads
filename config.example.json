@@ -1,0 +1,127 @@
+{
+  "_comment": "Міста й ніші міняй під себе. name: повна назва категорії, short: коротка (для назви аркуша Excel), osm_tags: теги OpenStreetMap, google_queries: що шукати в Google Places.",
+  "cities": ["Київ"],
+  "google_areas": {
+    "Київ": [
+      "Голосіївський район", "Дарницький район", "Деснянський район",
+      "Дніпровський район", "Оболонський район", "Печерський район",
+      "Подільський район", "Святошинський район", "Солом'янський район",
+      "Шевченківський район"
+    ]
+  },
+  "niches": [
+    {
+      "name": "Салони краси і перукарні",
+      "short": "Салони краси",
+      "google_queries": ["салон краси", "перукарня", "манікюр"],
+      "osm_tags": ["shop=hairdresser", "shop=beauty"]
+    },
+    {
+      "name": "Барбершопи",
+      "short": "Барбершопи",
+      "google_queries": ["барбершоп"],
+      "osm_tags": ["shop=barber"]
+    },
+    {
+      "name": "Стоматології",
+      "short": "Стоматології",
+      "google_queries": ["стоматологія"],
+      "osm_tags": ["amenity=dentist", "healthcare=dentist"]
+    },
+    {
+      "name": "Медичні центри і клініки",
+      "short": "Клініки",
+      "google_queries": ["медичний центр", "приватна клініка"],
+      "osm_tags": ["amenity=clinic", "amenity=doctors", "healthcare=clinic", "healthcare=doctor"]
+    },
+    {
+      "name": "Ветклініки і зоосалони",
+      "short": "Ветклініки",
+      "google_queries": ["ветеринарна клініка", "грумінг"],
+      "osm_tags": ["amenity=veterinary", "shop=pet_grooming", "shop=pet"]
+    },
+    {
+      "name": "Автосервіси, шиномонтаж, мийки",
+      "short": "Автосервіси",
+      "google_queries": ["автосервіс", "СТО", "шиномонтаж"],
+      "osm_tags": ["shop=car_repair", "craft=car_repair", "shop=tyres", "amenity=car_wash"]
+    },
+    {
+      "name": "Кав'ярні",
+      "short": "Кав'ярні",
+      "google_queries": ["кав'ярня"],
+      "osm_tags": ["amenity=cafe"]
+    },
+    {
+      "name": "Ресторани і бари",
+      "short": "Ресторани",
+      "google_queries": ["ресторан", "бар"],
+      "osm_tags": ["amenity=restaurant", "amenity=bar", "amenity=pub"]
+    },
+    {
+      "name": "Фітнес і спорт",
+      "short": "Фітнес",
+      "google_queries": ["фітнес клуб", "студія йоги"],
+      "osm_tags": ["leisure=fitness_centre", "leisure=sports_centre", "sport=yoga"]
+    },
+    {
+      "name": "Квіткові магазини",
+      "short": "Квіти",
+      "google_queries": ["квіткова крамниця", "доставка квітів"],
+      "osm_tags": ["shop=florist"]
+    },
+    {
+      "name": "Готелі і хостели",
+      "short": "Готелі",
+      "google_queries": ["готель", "хостел"],
+      "osm_tags": ["tourism=hotel", "tourism=hostel", "tourism=guest_house"]
+    },
+    {
+      "name": "Юристи і нотаріуси",
+      "short": "Юристи",
+      "google_queries": ["юрист", "адвокат", "нотаріус"],
+      "osm_tags": ["office=lawyer", "office=notary"]
+    },
+    {
+      "name": "Агенції нерухомості",
+      "short": "Нерухомість",
+      "google_queries": ["агентство нерухомості"],
+      "osm_tags": ["office=estate_agent"]
+    },
+    {
+      "name": "Курси і школи (мови, автошколи, музика, танці)",
+      "short": "Курси і школи",
+      "google_queries": ["курси англійської", "автошкола", "школа танців"],
+      "osm_tags": ["amenity=language_school", "amenity=driving_school", "amenity=music_school", "leisure=dance", "amenity=prep_school"]
+    },
+    {
+      "name": "Тату-салони",
+      "short": "Тату",
+      "google_queries": ["тату салон"],
+      "osm_tags": ["shop=tattoo"]
+    },
+    {
+      "name": "Ремонт техніки і телефонів",
+      "short": "Ремонт техніки",
+      "google_queries": ["ремонт телефонів", "ремонт ноутбуків"],
+      "osm_tags": ["craft=electronics_repair", "shop=mobile_phone", "shop=computer"]
+    },
+    {
+      "name": "Меблі на замовлення",
+      "short": "Меблі",
+      "google_queries": ["меблі на замовлення"],
+      "osm_tags": ["shop=furniture", "craft=carpenter"]
+    },
+    {
+      "name": "Фотостудії",
+      "short": "Фото",
+      "google_queries": ["фотостудія"],
+      "osm_tags": ["craft=photographer", "shop=photo", "craft=photographic_studio"]
+    }
+  ],
+  "skip_chains": true,
+  "google_max_pages": 3,
+  "google_max_requests": 300,
+  "slow_seconds": 3.0,
+  "check_workers": 8
+}
